@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 530" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Layout of the shared capsule repository</title>
+  <desc id="d">One Git repository. Branch main holds the index. Each capsule lineage is an orphan branch with the capsule files at its root; tags mark versions. Umbrella branches combine lineages with git subrepo. Each tag has a release ZIP containing the history of one lineage and its approved snapshot.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2610c"/></marker>
+  </defs>
+  <rect width="960" height="530" fill="#ffffff"/>
+  <!-- repository frame -->
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">One Git repository: BigDFT-group/capsules (proposed name)</text>
+  <rect x="10" y="40" width="640" height="480" rx="10" fill="#fafafa" stroke="#999"/>
+  <!-- main lane -->
+  <rect x="22" y="52" width="616" height="100" rx="6" fill="#eef1f5" stroke="#c8ced8"/>
+  <text x="34" y="74" font-weight="bold" fill="#222">main — the index</text>
+  <text x="34" y="96" fill="#333">catalog.json: name, kind, tag, capsule_id, git_commit, archive SHA-256, URL</text>
+  <text x="34" y="116" fill="#333">capsules/&lt;name&gt;/&lt;version&gt;/: manifest.json, SUMMARY.md … (diffs reviewed in PRs)</text>
+  <text x="34" y="136" fill="#333">README.md · CONTRIBUTING.md · AGENTS.md · tools/catalog.py</text>
+  <!-- lineage lane -->
+  <text x="34" y="180" font-weight="bold" fill="#222">Lineage branches — orphan, capsule files at the root</text><text x="34" y="197" font-size="12" fill="#555">one commit = one approved version; a tag marks each released version</text>
+  <g fill="#333">
+    <text x="34" y="219">osi2026-6a/main</text>
+    <text x="34" y="269">osi2026-6a/portability-claude</text>
+    <text x="34" y="324">2czpn-vibronic/main</text>
+    <text x="34" y="369">bigdft-runtime/main</text>
+  </g>
+  <g stroke="#bbb" stroke-width="1.5">
+    <line x1="240" y1="215" x2="630" y2="215"/>
+    <line x1="370" y1="265" x2="630" y2="265"/>
+    <line x1="240" y1="320" x2="630" y2="320"/>
+    <line x1="240" y1="365" x2="630" y2="365"/>
+  </g>
+  <path d="M260,215 C320,215 330,265 380,265" fill="none" stroke="#2563a8" stroke-width="2"/>
+  <line x1="260" y1="215" x2="380" y2="215" stroke="#2563a8" stroke-width="2"/>
+  <g fill="#2563a8" stroke="#fff" stroke-width="2">
+    <circle cx="260" cy="215" r="11"/><circle cx="380" cy="215" r="11"/>
+    <circle cx="380" cy="265" r="11"/>
+    <circle cx="260" cy="320" r="11"/><circle cx="260" cy="365" r="11"/>
+  </g>
+  <g fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">
+    <text x="260" y="219">C1</text><text x="380" y="219">C2</text><text x="380" y="269">P1</text>
+    <text x="260" y="324">W1</text><text x="260" y="369">B1</text>
+  </g>
+  <g fill="#2563a8" font-size="11">
+    <text x="242" y="240">tag v1</text><text x="362" y="240">tag v2</text>
+    <text x="320" y="292">tag portability-claude/v1</text>
+    <text x="242" y="344">tag v1</text><text x="242" y="389">tag v1</text>
+  </g>
+  <!-- umbrella lane -->
+  <text x="34" y="410" font-weight="bold" fill="#222">Umbrella branches — combine lineages with git subrepo (prototype)</text>
+  <text x="34" y="459" fill="#333">tcdft-2czpn/main</text>
+  <line x1="240" y1="455" x2="630" y2="455" stroke="#bbb" stroke-width="1.5"/>
+  <circle cx="520" cy="455" r="11" fill="#c2610c" stroke="#fff" stroke-width="2"/>
+  <text x="520" y="459" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">U1</text>
+  <text x="250" y="490" fill="#c2610c" font-size="12">tree: manifest.json + 2czpn-vibronic/ + bigdft-runtime/</text>
+  <text x="250" y="507" fill="#c2610c" font-size="12">(copies of W1 and B1, each with a .gitrepo pointer)</text>
+  <path d="M271,324 C420,340 470,400 512,446" fill="none" stroke="#c2610c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrO)"/>
+  <path d="M271,368 C400,380 460,420 509,450" fill="none" stroke="#c2610c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrO)"/>
+  <text x="430" y="352" fill="#c2610c" font-size="11">git subrepo pull</text>
+  <!-- releases -->
+  <text x="680" y="28" font-size="15" font-weight="bold" fill="#222">Release of each tag</text>
+  <rect x="672" y="150" width="278" height="150" rx="8" fill="#eef7ef" stroke="#3f8f4f"/>
+  <text x="686" y="174" font-weight="bold" fill="#225c2e">release.zip  (e.g. osi2026-6a/v2)</text>
+  <g fill="#333" font-size="12">
+    <text x="686" y="198">README.md — receiving instructions</text>
+    <text x="686" y="220">release.json — commit, ref, SHA-256s</text>
+    <text x="686" y="242">capsule.bundle — history of ONE lineage</text>
+    <text x="686" y="264">capsule.zip — the approved snapshot</text>
+    <text x="686" y="286" fill="#225c2e">capsule-maker import-release → resume</text>
+  </g>
+  <path d="M391,222 C480,262 600,246 670,212" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="500" y="204" fill="#555" font-size="11">capsule-maker release</text>
+  <rect x="672" y="330" width="278" height="120" rx="8" fill="#f6f6f6" stroke="#aaa"/>
+  <text x="686" y="354" font-weight="bold" fill="#333">Where the ZIPs live</text>
+  <g fill="#333" font-size="12">
+    <text x="686" y="378">GitHub: asset of the tag's release</text>
+    <text x="686" y="400">Local clone: next to the review copies,</text>
+    <text x="686" y="418">gitignored; catalog.py fetch restores</text>
+    <text x="686" y="436">them and checks the pinned SHA-256</text>
+  </g>
+  <path d="M640,100 C700,100 760,110 790,148" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+  <text x="660" y="90" fill="#555" font-size="11">catalog pins tag + SHA-256</text>
+</svg>

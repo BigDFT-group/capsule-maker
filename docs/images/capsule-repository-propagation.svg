@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">How a new capsule version is produced and propagated</title>
+  <desc id="d">Seven steps: import the parent release, work in a session, extend, human review and approval, commit on the lineage branch, tag and release, catalog pull request on main. Only steps four to seven write to Git; pushing requires the owner's approval.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <rect width="960" height="420" fill="#fff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">New version of a capsule: osi2026-6a v2 → v3</text>
+  <!-- row 1: no Git writes -->
+  <text x="20" y="58" font-size="12" fill="#666">Reading and working — nothing is written to the repository</text>
+  <g>
+    <rect x="20" y="70" width="210" height="96" rx="8" fill="#f4f6f9" stroke="#9aa6b6"/>
+    <text x="34" y="94" font-weight="bold">1  Fetch the parent</text>
+    <text x="34" y="116" font-size="11.5">catalog.py fetch osi2026-6a@v2</text>
+    <text x="34" y="134" font-size="12">capsule-maker import-release</text>
+    <text x="34" y="152" font-size="12">verify --integrity-only</text>
+  </g>
+  <g>
+    <rect x="260" y="70" width="210" height="96" rx="8" fill="#f4f6f9" stroke="#9aa6b6"/>
+    <text x="274" y="94" font-weight="bold">2  Work</text>
+    <text x="274" y="116" font-size="12">resume, compute, record new</text>
+    <text x="274" y="134" font-size="12">evidence, corrections and</text>
+    <text x="274" y="152" font-size="12">failures in the memory backend</text>
+  </g>
+  <g>
+    <rect x="500" y="70" width="210" height="96" rx="8" fill="#f4f6f9" stroke="#9aa6b6"/>
+    <text x="514" y="94" font-weight="bold">3  Extend</text>
+    <text x="514" y="116" font-size="12">capsule-maker extend</text>
+    <text x="514" y="134" font-size="12">parent memory child</text>
+    <text x="514" y="152" font-size="12">→ unapproved child (1.1)</text>
+  </g>
+  <g>
+    <rect x="740" y="70" width="200" height="96" rx="8" fill="#fff6e8" stroke="#c2610c"/>
+    <text x="754" y="94" font-weight="bold">4  Human review</text>
+    <text x="754" y="116" font-size="12">inspect, compare with v2,</text>
+    <text x="754" y="134" font-size="12">capsule-maker approve</text>
+    <text x="754" y="152" font-size="12">(a person, never the agent)</text>
+  </g>
+  <g stroke="#555" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="231" y1="118" x2="256" y2="118"/><line x1="471" y1="118" x2="496" y2="118"/><line x1="711" y1="118" x2="736" y2="118"/>
+  </g>
+  <path d="M840,167 C840,200 760,196 700,215" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+  <!-- row 2: Git writes -->
+  <text x="20" y="206" font-size="12" fill="#666">Writing — local commits by the maintainer; every push needs the owner's go</text>
+  <g>
+    <rect x="500" y="218" width="250" height="110" rx="8" fill="#eef4fb" stroke="#2563a8"/>
+    <text x="514" y="242" font-weight="bold">5  Commit on the lineage</text>
+    <text x="514" y="264" font-size="12">switch to osi2026-6a/main</text>
+    <text x="514" y="282" font-size="12">replace the tree with the approved</text>
+    <text x="514" y="300" font-size="12">snapshot; one commit = one version</text>
+    <text x="514" y="318" font-size="12">verify the committed tree</text>
+  </g>
+  <g>
+    <rect x="260" y="218" width="210" height="110" rx="8" fill="#eef7ef" stroke="#3f8f4f"/>
+    <text x="274" y="242" font-weight="bold">6  Tag and release</text>
+    <text x="274" y="264" font-size="12">git tag osi2026-6a/v3</text>
+    <text x="274" y="282" font-size="12">capsule-maker release . \</text>
+    <text x="274" y="300" font-size="12">  --ref osi2026-6a/main</text>
+    <text x="274" y="318" font-size="12">upload as the tag's asset</text>
+  </g>
+  <g>
+    <rect x="20" y="218" width="210" height="110" rx="8" fill="#eef1f5" stroke="#8a96a8"/>
+    <text x="34" y="242" font-weight="bold">7  Catalog PR on main</text>
+    <text x="34" y="264" font-size="12">catalog.py add osi2026-6a v3</text>
+    <text x="34" y="282" font-size="12">release.zip --kind research</text>
+    <text x="34" y="300" font-size="12">catalog.py check</text>
+    <text x="34" y="318" font-size="12">record the asset URL</text>
+  </g>
+  <g stroke="#555" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="499" y1="273" x2="474" y2="273"/><line x1="259" y1="273" x2="234" y2="273"/>
+  </g>
+  <!-- mini graph -->
+  <text x="780" y="236" font-size="12" font-weight="bold" fill="#222">Result on the branch</text>
+  <line x1="790" y1="270" x2="930" y2="270" stroke="#2563a8" stroke-width="2"/>
+  <g fill="#2563a8" stroke="#fff" stroke-width="2"><circle cx="800" cy="270" r="10"/><circle cx="860" cy="270" r="10"/><circle cx="920" cy="270" r="10"/></g>
+  <g fill="#fff" font-size="9" font-weight="bold" text-anchor="middle"><text x="800" y="273">v1</text><text x="860" y="273">v2</text><text x="920" y="273">v3</text></g>
+  <text x="770" y="300" font-size="11" fill="#333">v3 parent = v2 capsule_id</text>
+  <text x="770" y="316" font-size="11" fill="#333">= Git parent commit of v3</text>
+  <!-- footer -->
+  <rect x="20" y="350" width="920" height="56" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="34" y="373" font-size="12" fill="#333">A sibling line of work (for example a portability check of v1) is a new branch started at the v1 commit, such as osi2026-6a/portability-claude.</text>
+  <text x="34" y="393" font-size="12" fill="#333">Published versions are never rewritten: fixes are new versions whose correction records supersede the old ones.</text>
+</svg>

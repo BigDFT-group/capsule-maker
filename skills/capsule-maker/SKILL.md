@@ -106,3 +106,32 @@ stage the approved snapshot in the Git repository. Review `git diff --cached`
 before committing. After reviewing reachable history for redistributability,
 run `capsule-maker release HISTORY_DIR --ref UPDATE_BRANCH --output RELEASE.zip`.
 If Git is unavailable, prepare a proposed contribution for someone with Git.
+
+## Shared capsule repository
+
+Published capsules live in `https://github.com/BigDFT-group/capsules`. Its layout:
+- `main`: the index, with `catalog.json`, review copies in `capsules/<name>/<version>/` and `tools/catalog.py`.
+- `<name>/main`: one orphan lineage branch per capsule, where each commit is one approved version.
+- `<name>/<line>`: a sibling line of work.
+- `<name>/<version>`: a tag per released version, whose GitHub release carries the `release.zip` asset.
+
+To use a capsule:
+
+```bash
+git clone https://github.com/BigDFT-group/capsules.git && cd capsules
+python3 tools/catalog.py fetch NAME@VERSION        # downloads the release asset, checks SHA-256
+capsule-maker import-release capsules/NAME/VERSION/release.zip DIR
+capsule-maker verify --integrity-only DIR
+```
+
+To publish a new capsule or version (from any machine), follow the repository's
+`AGENTS.md`, section "Publish a new capsule":
+1. Commit the approved snapshot on its lineage branch.
+2. Tag it and build the ZIP with `capsule-maker release`.
+3. Record it with `tools/catalog.py add` and check the catalog.
+4. Push the branch, the tag and `main`, upload the release asset with `gh release create`,
+   and record its URL with `tools/catalog.py set-url`.
+
+Approval is a human act, and pushing, tagging or uploading needs the owner's
+explicit approval for that action. Never move or rewrite tags or published
+releases, and never force-push.

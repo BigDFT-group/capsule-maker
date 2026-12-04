@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Umbrella capsule composed with git subrepo</title>
+  <desc id="d">Child capsules evolve only on their own lineage branches. The umbrella branch copies them into subdirectories with git subrepo clone and pull; each subdirectory carries a .gitrepo pointer to the child commit. Pushing capsule files from the umbrella back to a child is forbidden because it bypasses approval and breaks integrity.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f8f4f"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+  </defs>
+  <rect width="960" height="440" fill="#fff"/>
+  <text x="20" y="28" font-size="15" font-weight="bold" fill="#222">Umbrella capsule = a lineage whose subdirectories are other capsules (git subrepo)</text>
+  <!-- children -->
+  <text x="20" y="64" font-weight="bold" fill="#222">Child lineages (the only place children change)</text>
+  <text x="20" y="104" fill="#333">2czpn-vibronic/main</text>
+  <line x1="170" y1="100" x2="400" y2="100" stroke="#2563a8" stroke-width="2"/>
+  <g fill="#2563a8" stroke="#fff" stroke-width="2"><circle cx="200" cy="100" r="11"/><circle cx="320" cy="100" r="11"/></g>
+  <g fill="#fff" font-size="10" font-weight="bold" text-anchor="middle"><text x="200" y="104">W1</text><text x="320" y="104">W2</text></g>
+  <text x="150" y="132" font-size="11" fill="#2563a8">extend + approve, here only</text>
+  <text x="20" y="184" fill="#333">bigdft-install/main</text>
+  <line x1="170" y1="180" x2="400" y2="180" stroke="#2563a8" stroke-width="2"/>
+  <circle cx="200" cy="180" r="11" fill="#2563a8" stroke="#fff" stroke-width="2"/>
+  <text x="200" y="184" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">B1</text>
+  <!-- umbrella -->
+  <text x="690" y="64" font-weight="bold" fill="#222">Umbrella lineage tcdft-2czpn/main</text>
+  <line x1="540" y1="140" x2="760" y2="140" stroke="#c2610c" stroke-width="2"/>
+  <g fill="#c2610c" stroke="#fff" stroke-width="2"><circle cx="580" cy="140" r="12"/><circle cx="700" cy="140" r="12"/></g>
+  <g fill="#fff" font-size="10" font-weight="bold" text-anchor="middle"><text x="580" y="144">U1</text><text x="700" y="144">U2</text></g>
+  <text x="560" y="172" font-size="11" fill="#c2610c">clone W1, B1</text>
+  <text x="684" y="172" font-size="11" fill="#c2610c">pull W2</text>
+  <!-- allowed pulls -->
+  <path d="M211,103 C380,120 480,140 566,140" fill="none" stroke="#3f8f4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <path d="M211,180 C380,175 480,150 566,144" fill="none" stroke="#3f8f4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <path d="M331,96 C460,70 620,80 690,128" fill="none" stroke="#3f8f4f" stroke-width="1.8" marker-end="url(#g)"/>
+  <text x="400" y="50" font-size="12" fill="#3f8f4f" font-weight="bold">git subrepo clone / pull — allowed</text>
+  <!-- forbidden push -->
+  <path d="M690,152 C600,230 420,240 335,190" fill="none" stroke="#b42318" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#r)"/>
+  <text x="420" y="250" font-size="12" fill="#b42318" font-weight="bold">git subrepo push of capsule files — forbidden</text>
+  <text x="420" y="267" font-size="11" fill="#b42318">bypasses approval; the child fails verify (tested in the prototype)</text>
+  <!-- tree of U2 -->
+  <rect x="520" y="290" width="420" height="136" rx="8" fill="#fff6e8" stroke="#c2610c"/>
+  <text x="534" y="312" font-weight="bold" fill="#222">Tree of U2 (one commit, one release)</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" fill="#333">
+    <text x="534" y="336">manifest.json</text><text x="680" y="336">umbrella records + components</text>
+    <text x="534" y="356">2czpn-vibronic/</text><text x="680" y="356">copy of W2 (.gitrepo → W2)</text>
+    <text x="534" y="376">bigdft-install/</text><text x="680" y="376">copy of B1 (.gitrepo → B1)</text>
+  </g>
+  <text x="534" y="402" font-size="11" fill="#555">each component: {path, capsule_id}; verify recomputes the ID and</text>
+  <text x="534" y="417" font-size="11" fill="#555">requires it to equal the child's catalog entry (format 1.2, proposed)</text>
+  <!-- left note -->
+  <rect x="20" y="290" width="470" height="136" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <text x="34" y="312" font-weight="bold" fill="#222">Why subrepo rather than submodules</text>
+  <g font-size="12" fill="#333">
+    <text x="34" y="336">• The umbrella release is self-contained: one ZIP with the copies,</text>
+    <text x="34" y="354">   imported without fetching anything else.</text>
+    <text x="34" y="374">• Receivers need no git-subrepo; only the maintainer who composes.</text>
+    <text x="34" y="394">• Same model as BigDFT-suite (.gitrepo: remote, branch, commit).</text>
+    <text x="34" y="414">• Submodules store pointers only: each child must be fetched apart.</text>
+  </g>
+</svg>

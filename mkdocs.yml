@@ -19,6 +19,7 @@ nav:
   - Architecture: architecture.md
   - Capsule format: format.md
   - Git-backed releases: git-releases.md
+  - Shared capsule repository: capsule-repository.md
   - CLI, MCP, and Skill: interfaces.md
   - Memory adapters: integrations.md
   - Security: security.md

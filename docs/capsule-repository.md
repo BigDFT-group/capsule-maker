@@ -1,13 +1,15 @@
 # Shared capsule repository
 
-This page proposes how the collaboration stores, versions, combines and
-distributes capsules in **one Git repository**. It explains the model for
-readers and gives agents a procedure they must follow when they consolidate new
+This page describes how the collaboration stores, versions, combines and
+distributes capsules in **one Git repository**,
+[BigDFT-group/capsules](https://github.com/BigDFT-group/capsules) (site:
+<https://bigdft-group.github.io/capsules/>). It explains the model for readers
+and gives agents a procedure they must follow when they consolidate new
 versions.
 
-> **Status: proposal under review, not yet published.** Each part is marked
-> **working** (Capsule-Maker supports it today), **prototype** (tested locally,
-> not in Capsule-Maker) or **proposed** (needs new Capsule-Maker development).
+> **Status: published.** Each part is marked **working** (Capsule-Maker supports
+> it today), **prototype** (tested, not in Capsule-Maker) or **proposed** (needs
+> new Capsule-Maker development).
 
 ## Three objects
 
@@ -16,7 +18,7 @@ versions.
 | Capsule snapshot | The directory described in [the format](format.md): `manifest.json`, `SUMMARY.md`, procedures, evidence, tests | working |
 | Lineage | The Git history of one capsule: each approved snapshot is one commit, each released version one tag | working ([Git-backed releases](git-releases.md)) |
 | Release | One ZIP per tag: `README.md`, `release.json`, `capsule.bundle` (the lineage history), `capsule.zip` (the snapshot) | working |
-| Index | `catalog.json` and review copies on branch `main`, pinning every release by tag, content ID and SHA-256 | prototype |
+| Index | `catalog.json` and review copies on branch `main`, pinning every release by tag, content ID and SHA-256 | working (repository tooling `tools/catalog.py`) |
 | Umbrella | A lineage whose subdirectories are other capsules, composed with git-subrepo | prototype; verification proposed |
 
 ## How knowledge is stored

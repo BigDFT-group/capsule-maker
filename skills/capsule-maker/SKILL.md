@@ -113,7 +113,12 @@ Published capsules live in `https://github.com/BigDFT-group/capsules`. Its layou
 - `main`: the index, with `catalog.json`, review copies in `capsules/<name>/<version>/` and `tools/catalog.py`.
 - `<name>/main`: one orphan lineage branch per capsule, where each commit is one approved version.
 - `<name>/<line>`: a sibling line of work.
-- `<name>/<version>`: a tag per released version, whose GitHub release carries the `release.zip` asset.
+- `<name>/<version>`: a version tag, a checkpoint kept for good, whose GitHub release carries the `release.zip` asset.
+- `<name>/latest`: the rolling release of an approved lineage head that has no version tag, replaced at each new commit.
+
+Release retention: keep the release of every version tag, and for the newest untagged
+approved commit only the rolling `<name>/latest`. Do not create one release per commit;
+ask the owner whether a new commit deserves a version tag (a checkpoint).
 
 To use a capsule:
 
@@ -133,5 +138,5 @@ To publish a new capsule or version (from any machine), follow the repository's
    and record its URL with `tools/catalog.py set-url`.
 
 Approval is a human act, and pushing, tagging or uploading needs the owner's
-explicit approval for that action. Never move or rewrite tags or published
-releases, and never force-push.
+explicit approval for that action. Never move or rewrite version tags or their
+releases (only `<name>/latest` is replaced), and never force-push.

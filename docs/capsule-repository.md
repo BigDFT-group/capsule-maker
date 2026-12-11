@@ -37,11 +37,18 @@ versions.
 - **A sibling line of work** starts a new branch at the parent commit, for
   example `osi2026-6a/portability-claude` from the `v1` commit.
 - **Tags mark versions**: `<name>/<version>`, for example `osi2026-6a/v2` or
-  `osi2026-6a/portability-claude/v1`.
+  `osi2026-6a/portability-claude/v1`. A version tag is a checkpoint that the
+  owner wants to keep; not every approved commit needs one.
 - **Each tag has one release ZIP**, produced by
   `capsule-maker release . --ref <branch>` and attached to the tag as a
   release asset. A receiver needs only that ZIP and
   `capsule-maker import-release`.
+- **Releases are kept for checkpoints and for the latest state only.** Every
+  version tag keeps its release. When the head of a lineage is an approved
+  commit without a version tag, its ZIP is published as the rolling release
+  `<name>/latest`, replaced at each new commit. The repository therefore holds
+  one release per checkpoint plus at most one rolling release per lineage,
+  not one release per commit.
 
 One rule keeps the views aligned: **the parent declared in a manifest is the
 capsule of its Git parent commit.** The tag points at the commit recorded in
@@ -123,8 +130,10 @@ the repository's `AGENTS.md`.
 2. A new version is a child commit of the previous version on the same
    branch. A different line of work is a new branch from the parent commit.
 3. The manifest parent equals the `capsule_id` of the Git parent commit.
-4. Tags and published releases are never moved, deleted or rewritten.
-   No force push, no rebase of a lineage branch.
+4. Version tags and their releases are never moved, deleted or rewritten.
+   The only exception is the rolling `<name>/latest` tag and release, which
+   are replaced when the lineage head moves. No force push, no rebase of a
+   lineage branch.
 5. Approval is a human act. An agent never runs `capsule-maker approve` on
    someone's behalf and never edits a manifest's `review` field.
 6. Umbrellas only `git subrepo clone` and `pull`. Never `git subrepo push`
@@ -167,7 +176,8 @@ python3 tools/catalog.py check                      # must report 0 errors
 
 ### Forbidden
 
-- `git push --force`, deleting or moving tags, rebasing lineage branches.
+- `git push --force`, deleting or moving version tags, rebasing lineage branches
+  (only `<name>/latest` moves).
 - Committing unapproved snapshots, or approving on someone else's behalf.
 - `git subrepo push` from an umbrella, or editing files under a component.
 - Committing an archive to Git; archives are release assets.

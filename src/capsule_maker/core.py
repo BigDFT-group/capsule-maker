@@ -435,6 +435,10 @@ def create_capsule(adapter: MemoryAdapter, goal: Goal, destination: str | Path) 
     selected = select(snapshot, goal)
     descriptors = _index(snapshot["artifacts"], "path")
     names = {name for rec in selected for name in rec["artifacts"]}
+    # A licence is a property of the capsule, not of a record: include it
+    # whatever the goal tags selected, or a capsule can ship with its terms
+    # silently left behind.
+    names |= {p for p, d in descriptors.items() if d.get("role") == "license"}
     if not names <= descriptors.keys():
         raise CapsuleError("Missing required artifact descriptor")
     source_ids = {source for rec in selected for source in rec["provenance"]}
@@ -540,6 +544,12 @@ def inspect_capsule(directory: str | Path) -> dict:
             path = Path(parent) / name
             if path.is_symlink():
                 raise CapsuleError("Symlinks are not permitted")
+        # Importing a capsule's own modules writes __pycache__ beside them.
+        # That bytecode is derived from declared sources and is not content,
+        # so prune the directory rather than fail an otherwise intact capsule.
+        # Only this directory is exempt: a stray .pyc elsewhere is importable
+        # on its own and must still count as an undeclared file.
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
         for name in files:
             relative = (Path(parent) / name).relative_to(root).as_posix()
             actual.add(valid_path(relative))

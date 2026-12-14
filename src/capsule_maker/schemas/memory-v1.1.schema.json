@@ -55,6 +55,7 @@
               "test",
               "evidence",
               "instructions",
+              "license",
               "data"
             ]
           },
@@ -294,6 +295,7 @@
             "test",
             "evidence",
             "instructions",
+            "license",
             "data",
             "summary"
           ]

@@ -396,6 +396,7 @@
             "test",
             "evidence",
             "instructions",
+            "license",
             "data",
             "summary"
           ]

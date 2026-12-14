@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -318,3 +319,38 @@ def test_long_correction_history_does_not_require_recursive_execution():
         for i in range(1100)
     ]
     _references(records, [{"id": "source"}], set())
+
+
+def test_bytecode_cache_does_not_break_integrity(capsule):
+    """Importing a capsule's own modules must not invalidate it."""
+    cache = capsule / "__pycache__"
+    cache.mkdir()
+    (cache / "module.cpython-313.pyc").write_bytes(b"\x00\x01")
+    nested = capsule / "tests" / "__pycache__"
+    nested.mkdir(parents=True, exist_ok=True)
+    (nested / "test_x.cpython-313.pyc").write_bytes(b"\x00\x01")
+    manifest = inspect_capsule(capsule)
+    assert not any("__pycache__" in i["path"] for i in manifest["inventory"])
+
+
+def test_stray_bytecode_outside_the_cache_is_still_undeclared(capsule):
+    """A .pyc with no .py beside it is importable; it must not be exempt."""
+    (capsule / "planted.pyc").write_bytes(b"\x00\x01")
+    with pytest.raises(CapsuleError):
+        inspect_capsule(capsule)
+
+
+def test_licence_is_packaged_whatever_the_goal_selected(memory, tmp_path):
+    """A licence belongs to the capsule, not to a tagged record."""
+    snapshot = json.loads(Path(memory).read_text())
+    licence = Path(memory).parent / "LICENSE.md"
+    licence.write_text("All rights reserved.\n")
+    snapshot["artifacts"].append({"path": "LICENSE.md", "role": "license", "packages": []})
+    Path(memory).write_text(json.dumps(snapshot, indent=2) + "\n")
+    root = tmp_path / "licensed"
+    # A goal whose tags match no record carrying the licence artifact.
+    manifest = create_capsule(
+        LocalFileAdapter(memory), Goal("Continue convergence", ("convergence",)), root
+    )
+    assert "LICENSE.md" in {i["path"] for i in manifest["inventory"]}
+    assert (root / "LICENSE.md").read_text() == "All rights reserved.\n"
